@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --brand-green: #056637; /* Deep, Trustworthy Green */
+  --brand-orange: #EF6C00; /* Serious, but Alert Orange */
+  --light-gray: #F5F5F5;
+  --border: #E0E0E0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Hindi Heritage Font */
+.font-hindi {
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+/* Accessibility Utilities */
+.large-tap-target {
+  @apply min-h-[64px] min-w-[64px] flex items-center justify-center;
+}
+
+.giant-text {
+  @apply text-4xl md:text-5xl lg:text-7xl font-black leading-tight tracking-tighter;
+}
+
+.simple-card {
+  @apply bg-white border-2 border-[#E0E0E0] rounded-2xl p-8 hover:border-[#056637] transition-all duration-200;
+}
+
+.primary-btn {
+  @apply h-20 px-8 bg-[#056637] text-white text-xl font-black rounded-2xl flex items-center justify-center gap-4 hover:bg-[#044D2A] transition-all active:scale-95 shadow-lg shadow-[#056637]/20;
+}
+
+.secondary-btn {
+  @apply h-20 px-8 bg-white border-4 border-[#056637] text-[#056637] text-xl font-black rounded-2xl flex items-center justify-center gap-4 hover:bg-zinc-50 transition-all active:scale-95;
+}
+
+.audio-btn {
+  @apply w-24 h-24 bg-[#EF6C00] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-105 active:scale-90 transition-all;
+}
+
+.red-alert {
+  @apply bg-[#FFF1F0] border-4 border-[#FF4D4F] p-8 rounded-3xl;
+}
+
+/* Snappy transitions for low-latency feel */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
